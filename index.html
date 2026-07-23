@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEAR · custom tees</title>
+  <!-- Tailwind + Poppins -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow-x: hidden; background: #0b0b0b; color: #f0f0f0; }
+    /* progress bar */
+    #progress-bar { position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: #f97316; z-index: 1000; transition: width 0.1s ease; }
+    /* overlay & fade-in */
+    .hero-overlay { background: rgba(0, 0, 0, 0.6); position: absolute; inset: 0; }
+    .fade-in { animation: fadeIn 1.4s cubic-bezier(0.23, 1, 0.32, 1) forwards; opacity: 0; }
+    @keyframes fadeIn { 0% { opacity: 0; transform: translateY(15px); } 100% { opacity: 1; transform: translateY(0); } }
+    /* slide-in observer */
+    .slide-in { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .slide-in.active { opacity: 1; transform: translateX(0); }
+    /* cards hover */
+    .product-card { transition: transform 0.25s ease, box-shadow 0.3s ease; will-change: transform; }
+    .product-card:hover { transform: scale(1.02); box-shadow: 0 25px 30px -10px rgba(249, 115, 22, 0.3); }
+    .service-card { transition: all 0.2s; }
+    .service-card:hover { box-shadow: 0 20px 30px -10px rgba(249, 115, 22, 0.4); transform: translateY(-6px); }
+    /* sticky nav highlight */
+    .nav-link.active { color: #f97316; font-weight: 600; border-bottom: 2px solid #f97316; }
+    /* mobile menu */
+    .mobile-menu { transition: transform 0.3s ease-in-out, opacity 0.2s; }
+    /* form input */
+    input, textarea { color: #111; }
+    .error { border: 1px solid #f97316 !important; }
+  </style>
+</head>
+<body class="bg-[#0b0b0b] text-white antialiased">
+  <!-- progress bar -->
+  <div id="progress-bar"></div>
+
+  <!-- sticky nav (top-right on desktop) -->
+  <nav class="fixed top-0 right-0 z-50 w-full md:w-auto md:top-6 md:right-8 p-4 md:p-0">
+    <!-- desktop menu -->
+    <ul class="hidden md:flex space-x-8 text-sm font-medium bg-black/50 backdrop-blur-sm px-6 py-3 rounded-full border border-white/10">
+      <li><a href="#home" class="nav-link text-white/90 hover:text-orange-400 transition">Home</a></li>
+      <li><a href="#about" class="nav-link text-white/90 hover:text-orange-400 transition">About Us</a></li>
+      <li><a href="#men" class="nav-link text-white/90 hover:text-orange-400 transition">Men</a></li>
+      <li><a href="#women" class="nav-link text-white/90 hover:text-orange-400 transition">Women</a></li>
+      <li><a href="#kids" class="nav-link text-white/90 hover:text-orange-400 transition">Kids</a></li>
+      <li><a href="#services" class="nav-link text-white/90 hover:text-orange-400 transition">Our Services</a></li>
+      <li><a href="#contact" class="nav-link text-white/90 hover:text-orange-400 transition">Contact</a></li>
+    </ul>
+    <!-- hamburger + mobile menu -->
+    <div class="md:hidden flex justify-end">
+      <button id="hamburger" class="text-white p-2 bg-black/40 backdrop-blur-sm rounded-full border border-white/20">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-screen w-64 bg-black/95 backdrop-blur-lg p-8 transform translate-x-full opacity-0 transition-all duration-300 ease-in-out md:hidden border-l border-white/10">
+      <button id="closeMenu" class="absolute top-4 right-4 text-white/70 text-2xl">&times;</button>
+      <ul class="flex flex-col space-y-6 mt-12">
+        <li><a href="#home" class="nav-link-mobile block text-lg">Home</a></li>
+        <li><a href="#about" class="nav-link-mobile block text-lg">About Us</a></li>
+        <li><a href="#men" class="nav-link-mobile block text-lg">Men</a></li>
+        <li><a href="#women" class="nav-link-mobile block text-lg">Women</a></li>
+        <li><a href="#kids" class="nav-link-mobile block text-lg">Kids</a></li>
+        <li><a href="#services" class="nav-link-mobile block text-lg">Our Services</a></li>
+        <li><a href="#contact" class="nav-link-mobile block text-lg">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION (full screen) -->
+  <section id="home" class="relative h-screen flex items-center justify-center text-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop');">
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 px-4 fade-in">
+      <h1 class="text-6xl md:text-8xl font-bold tracking-tight text-white">WEAR</h1>
+      <p class="text-xl md:text-3xl mt-4 font-light text-white/90">Custom T-Shirts Made For You</p>
+      <a href="#about" id="exploreBtn" class="inline-block mt-8 px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-full transition-all shadow-lg hover:shadow-orange-500/30">Explore Us</a>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="min-h-screen py-24 px-4 md:px-12 bg-[#111]">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="slide-in">
+        <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=1965&auto=format&fit=crop" alt="team wearing custom tees" class="rounded-2xl shadow-2xl border border-white/10">
+      </div>
+      <div class="slide-in space-y-6">
+        <h2 class="text-4xl font-semibold text-orange-400">About Our Brand</h2>
+        <p class="text-gray-300 text-lg leading-relaxed">Custom T‑shirt printing that brings your vision to life. Personal designs, premium quality fabric, and expert craftsmanship. Whether it's for individuals, teams, or events — we make your style real.</p>
+        <div class="grid grid-cols-2 gap-4 pt-4">
+          <div class="bg-white/5 p-4 rounded-xl border border-white/5"><span class="text-orange-400 font-bold">100+</span> designs daily</div>
+          <div class="bg-white/5 p-4 rounded-xl border border-white/5"><span class="text-orange-400 font-bold">organic</span> cotton</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEN SECTION -->
+  <section id="men" class="min-h-screen py-24 px-4 bg-[#0b0b0b]">
+    <h2 class="text-4xl font-semibold text-center mb-16">MEN'S <span class="text-orange-400">COLLECTION</span></h2>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- card 1 -->
+      <div class="product-card bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=1887&auto=format&fit=crop" class="h-64 w-full object-cover" alt="men tee">
+        <div class="p-5">
+          <h3 class="text-xl font-medium">Oversized crew</h3>
+          <p class="text-orange-400 font-semibold mt-1">$39</p>
+          <button class="mt-4 w-full bg-orange-500/20 border border-orange-500 text-orange-400 py-2 rounded-full hover:bg-orange-500 hover:text-black transition">Customize Now</button>
+        </div>
+      </div>
+      <div class="product-card bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=1760&auto=format&fit=crop" class="h-64 w-full object-cover" alt="men tee">
+        <div class="p-5">
+          <h3 class="text-xl font-medium">Street artist</h3>
+          <p class="text-orange-400 font-semibold mt-1">$44</p>
+          <button class="mt-4 w-full bg-orange-500/20 border border-orange-500 text-orange-400 py-2 rounded-full hover:bg-orange-500 hover:text-black transition">Customize Now</button>
+        </div>
+      </div>
+      <div class="product-card bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+        <img src="https://images.unsplash.com/photo-1626497764746-6dc36546b388?q=80&w=1887&auto=format&fit=crop" class="h-64 w-full object-cover" alt="men tee">
+        <div class="p-5">
+          <h3 class="text-xl font-medium">Minimal line</h3>
+          <p class="text-orange-400 font-semibold mt-1">$36</p>
+          <button class="mt-4 w-full bg-orange-500/20 border border-orange-500 text-orange-400 py-2 rounded-full hover:bg-orange-500 hover:text-black transition">Customize Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOMEN SECTION -->
+  <section id="women" class="min-h-screen py-24 px-4 bg-[#111]">
+    <h2 class="text-4xl font-semibold text-center mb-16">WOMEN'S <span class="text-orange-400">STYLE</span></h2>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="product-card bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+        <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?q=80&w=1974&auto=format&fit=crop" class="h-64 w-full object-cover" alt="women tee">
+        <div class="p-5"><h3 class="text-xl">Cropped fit</h3><p class="text-orange-400 font-semibold">$42</p><button class="mt-4 w-full bg-orange-500/20 border border-orange-500 text-orange-400 py-2 rounded-full hover:bg-orange-500 hover:text-black">Customize Now</button></div>
+      </div>
+      <div class="product-card bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+        <img src="https://images.unsplash.com/photo-1583744946564-b52dac01b6f9?q=80&w=1887&auto=format&fit=crop" class="h-64 w-full object-cover" alt="women tee">
+        <div class="p-5"><h3 class="text-xl">Relaxed vintage</h3><p class="text-orange-400 font-semibold">$47</p><button class="mt-4 w-full bg-orange-500/20 border border-orange-500 text-orange-400 py-2 rounded-full hover:bg-orange-500 hover:text-black">Customize Now</button></div>
+      </div>
+      <div class="product-card bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+        <img src="https://images.unsplash.com/photo-1622445275463-afa2ab738b34?q=80&w=1887&auto=format&fit=crop" class="h-64 w-full object-cover" alt="women tee">
+        <div class="p-5"><h3 class="text-xl">Graphic pop</h3><p class="text-orange-400 font-semibold">$39</p><button class="mt-4 w-full bg-orange-500/20 border border-orange-500 text-orange-400 py-2 rounded-full hover:bg-orange-500 hover:text-black">Customize Now</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS SECTION -->
+  <section id="kids" class="min-h-screen py-24 px-4 bg-[#0b0b0b]">
+    <h2 class="text-4xl font-semibold text-center mb-16">KIDS <span class="text-orange-400">FUN</span></h2>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="product-card bg-gradient-to-br from-orange-900/40 to-pink-900/40 rounded-2xl overflow-hidden border border-orange-500/30 relative">
+        <span class="absolute top-3 left-3 bg-orange-500 text-black text-xs px-3 py-1 rounded-full font-bold">NEW</span>
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1769&auto=format&fit=crop" class="h-64 w-full object-cover" alt="kids tee">
+        <div class="p-5"><h3 class="text-xl">Dino roar</h3><p class="text-orange-400 font-semibold">$29</p><button class="mt-4 w-full bg-orange-500/30 border border-orange-500 text-orange-300 py-2 rounded-full">Customize Now</button></div>
+      </div>
+      <div class="product-card bg-gradient-to-br from-blue-900/40 to-purple-900/40 rounded-2xl overflow-hidden border border-orange-500/30 relative">
+        <span class="absolute top-3 left-3 bg-orange-500 text-black text-xs px-3 py-1 rounded-full font-bold">POPULAR</span>
+        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?q=80&w=1760&auto=format&fit=crop" class="h-64 w-full object-cover" alt="kids tee">
+        <div class="p-5"><h3 class="text-xl">Galaxy print</h3><p class="text-orange-400 font-semibold">$32</p><button class="mt-4 w-full bg-orange-500/30 border border-orange-500 text-orange-300 py-2 rounded-full">Customize Now</button></div>
+      </div>
+      <div class="product-card bg-gradient-to-br from-green-900/40 to-yellow-900/40 rounded-2xl overflow-hidden border border-orange-500/30 relative">
+        <span class="absolute top-3 left-3 bg-orange-500 text-black text-xs px-3 py-1 rounded-full font-bold">NEW</span>
+        <img src="https://images.unsplash.com/photo-1623282033815-40b05d96c903?q=80&w=1770&auto=format&fit=crop" class="h-64 w-full object-cover" alt="kids tee">
+        <div class="p-5"><h3 class="text-xl">Cactus club</h3><p class="text-orange-400 font-semibold">$27</p><button class="mt-4 w-full bg-orange-500/30 border border-orange-500 text-orange-300 py-2 rounded-full">Customize Now</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="min-h-screen py-24 px-4 bg-[#111]">
+    <h2 class="text-4xl font-semibold text-center mb-16">OUR <span class="text-orange-400">SERVICES</span></h2>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="service-card bg-white/5 p-8 rounded-2xl border border-white/10 text-center">
+        <div class="text-5xl mb-4">🖨️</div>
+        <h3 class="text-xl font-medium">Custom Printing</h3>
+        <p class="text-sm text-gray-400 mt-2">DTG & screen printing, any design.</p>
+      </div>
+      <div class="service-card bg-white/5 p-8 rounded-2xl border border-white/10 text-center">
+        <div class="text-5xl mb-4">📦</div>
+        <h3 class="text-xl font-medium">Bulk Orders</h3>
+        <p class="text-sm text-gray-400 mt-2">Teams, events, corporate – we handle volume.</p>
+      </div>
+      <div class="service-card bg-white/5 p-8 rounded-2xl border border-white/10 text-center">
+        <div class="text-5xl mb-4">🏷️</div>
+        <h3 class="text-xl font-medium">Corporate Branding</h3>
+        <p class="text-sm text-gray-400 mt-2">Uniforms & merch with your logo.</p>
+      </div>
+      <div class="service-card bg-white/5 p-8 rounded-2xl border border-white/10 text-center">
+        <div class="text-5xl mb-4">⚡</div>
+        <h3 class="text-xl font-medium">Fast Delivery</h3>
+        <p class="text-sm text-gray-400 mt-2">5‑day turnaround, worldwide shipping.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="min-h-screen py-24 px-4 bg-[#0b0b0b]">
+    <h2 class="text-4xl font-semibold text-center mb-16">GET IN <span class="text-orange-400">TOUCH</span></h2>
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+      <!-- form -->
+      <div>
+        <form id="contactForm" class="space-y-5">
+          <input type="text" id="name" placeholder="Your name" class="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white">
+          <input type="email" id="email" placeholder="Email address" class="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white">
+          <input type="tel" id="phone" placeholder="Phone (optional)" class="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white">
+          <textarea id="message" rows="4" placeholder="Tell us about your custom idea..." class="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white"></textarea>
+          <button type="submit" class="px-8 py-3 bg-orange-500 hover:bg-orange-600 text-black font-medium rounded-full w-full">Send message</button>
+          <p id="formFeedback" class="text-sm text-orange-400"></p>
+        </form>
+      </div>
+      <!-- contact info + social -->
+      <div class="space-y-6">
+        <div class="flex space-x-6 text-3xl">
+          <a href="#" class="hover:text-orange-400"><span>📷</span></a>
+          <a href="#" class="hover:text-orange-400"><span>📱</span></a>
+          <a href="#" class="hover:text-orange-400"><span>✉️</span></a>
+        </div>
+        <p class="text-gray-300 text-lg">hello@wearstyle.com<br>+1 (800) 456-7890</p>
+        <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+          <p class="font-light">Follow us for daily drops</p>
+          <div class="flex mt-4 space-x-4 text-orange-400">
+            <span>#WEARcustom</span> <span>#teespirit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-white/10 py-12 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-2xl font-bold text-orange-400">WEAR.</div>
+      <ul class="flex flex-wrap gap-6 text-sm text-gray-400">
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#men">Men</a></li><li><a href="#women">Women</a></li><li><a href="#kids">Kids</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="flex space-x-4 text-xl">
+        <span>📘</span> <span>📸</span> <span>🐦</span>
+      </div>
+    </div>
+    <div class="text-center text-gray-600 text-sm mt-8">© 2026 WEARstyle. All rights reserved.</div>
+  </footer>
+
+  <!-- JavaScript (vanilla) -->
+  <script>
+    (function() {
+      // smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if(target) target.scrollIntoView({ behavior: 'smooth' });
+          // close mobile menu if open
+          document.getElementById('mobileMenu')?.classList.add('translate-x-full', 'opacity-0');
+        });
+      });
+
+      // progress bar
+      window.addEventListener('scroll', function() {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('progress-bar').style.width = scrolled + '%';
+      });
+
+      // slide-in observer
+      const slides = document.querySelectorAll('.slide-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) entry.target.classList.add('active');
+        });
+      }, { threshold: 0.3 });
+      slides.forEach(el => observer.observe(el));
+
+      // active nav highlight
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
+      function setActive() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          if (scrollY >= sectionTop) current = section.getAttribute('id') || '';
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if(link.getAttribute('href') === '#'+current) link.classList.add('active');
+        });
+        mobileNavLinks.forEach(link => {
+          link.classList.remove('active', 'text-orange-400');
+          if(link.getAttribute('href') === '#'+current) link.classList.add('active', 'text-orange-400');
+        });
+      }
+      window.addEventListener('scroll', setActive);
+      setActive();
+
+      // mobile hamburger
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const closeMenu = document.getElementById('closeMenu');
+      if(hamburger) {
+        hamburger.addEventListener('click', () => {
+          mobileMenu.classList.remove('translate-x-full', 'opacity-0');
+        });
+      }
+      if(closeMenu) {
+        closeMenu.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full', 'opacity-0');
+        });
+      }
+      // close mobile when any mobile link clicked
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full', 'opacity-0');
+        });
+      });
+
+      // form validation
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('formFeedback');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const message = document.getElementById('message');
+        let isValid = true;
+        [name, email, message].forEach(f => f.classList.remove('error', 'border-orange-500'));
+        if(!name.value.trim()) { name.classList.add('error'); isValid = false; }
+        if(!email.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value)) { email.classList.add('error'); isValid = false; }
+        if(!message.value.trim()) { message.classList.add('error'); isValid = false; }
+        if(isValid) {
+          feedback.textContent = '✓ Thanks! we’ll reply within 24h.';
+          form.reset();
+        } else {
+          feedback.textContent = '✗ please fill required fields (name, email, message)';
+        }
+      });
+
+      // extra: initial fade home handled by css
+    })();
+  </script>
+</body>
+</html>

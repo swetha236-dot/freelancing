@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>minimal tees · custom wear</title>
+  <!-- Google Fonts + simple icon font (Font Awesome via CDN for icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* style.css – pure CSS, no frameworks */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fcfcfc;
+      color: #111;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .nav-links, .btn, .brand-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* color palette: black, white, dark gray, accent orange */
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --dark-gray: #2e2e2e;
+      --accent: #f97316; /* vibrant orange */
+      --light-bg: #f5f5f5;
+      --shadow: 0 12px 28px rgba(0,0,0,0.06);
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* sections full width, visual separation */
+    section {
+      width: 100%;
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+
+    /* ---------- NAVIGATION (sticky, top right) ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      transition: all 0.2s;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* hamburger (hidden on desktop) */
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--black);
+    }
+
+    /* mobile nav */
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 0.8rem 1.5rem;
+        justify-content: space-between;
+      }
+      .nav-links {
+        position: fixed;
+        top: 60px;
+        right: -100%;
+        width: 220px;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 1.5rem;
+        gap: 1.4rem;
+        box-shadow: -5px 10px 20px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+        border-radius: 0 0 0 16px;
+        z-index: 99;
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+
+    /* ---------- HERO (100vh) ---------- */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      animation: fadeIn 1.4s ease;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      margin: 0.8rem 0 2rem;
+      opacity: 0.9;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: white;
+      padding: 0.9rem 2.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 22px rgba(249, 115, 22, 0.3);
+    }
+
+    /* ---------- ABOUT (2-column) ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .about-img img:hover {
+      transform: scale(1.01);
+    }
+
+    .about-text h2 {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      color: var(--black);
+    }
+
+    .about-text p {
+      color: #3d3d3d;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    /* reveal on scroll (hidden default, revealed by js) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- COLLECTIONS (cards) ---------- */
+    .section-title {
+      font-size: 2.4rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02);
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      border: 1px solid #f0f0f0;
+    }
+
+    .product-card:hover {
+      transform: scale(1.02) translateY(-5px);
+      box-shadow: 0 25px 30px -12px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 1.2rem 1rem 1.5rem;
+    }
+
+    .card-content h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .card-btn {
+      background: transparent;
+      border: 1.5px solid var(--black);
+      color: var(--black);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .card-btn:hover {
+      background: var(--black);
+      color: white;
+      border-color: var(--black);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    /* kids playful tag colors */
+    .product-card .tag.new { background: #f97316; }
+    .product-card .tag.popular { background: #111; }
+
+    /* ---------- SERVICES (cards with icons) ---------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #efefef;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -8px rgba(249, 115, 22, 0.1);
+    }
+
+    .service-card i {
+      font-size: 2.8rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: #555;
+    }
+
+    /* ---------- CONTACT SECTION ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid #ddd;
+      border-radius: 16px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: 1px solid var(--accent);
+    }
+
+    .contact-form button {
+      width: 100%;
+      background: var(--black);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-form button:hover {
+      background: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      justify-content: center;
+      padding-left: 2rem;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .social-links i {
+      color: var(--accent);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #0a0a0a;
+      color: #aaa;
+      padding: 2.5rem 0;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .social-icons i {
+      font-size: 1.4rem;
+      margin: 0 0.4rem;
+      color: #aaa;
+      transition: color 0.2s;
+    }
+
+    .social-icons i:hover {
+      color: var(--accent);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- RESPONSIVE (tablet / mobile) ---------- */
+    @media (max-width: 1024px) and (min-width: 601px) {
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .about-img {
+        order: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* validation message style */
+    .error-msg {
+      color: #e11d48;
+      font-size: 0.85rem;
+      margin-top: -0.8rem;
+      margin-bottom: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar (top right) -->
+  <nav class="navbar">
+    <div class="hamburger"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About Us</a></li>
+      <li><a href="#men" class="nav-link">Men</a></li>
+      <li><a href="#women" class="nav-link">Women</a></li>
+      <li><a href="#kids" class="nav-link">Kids</a></li>
+      <li><a href="#services" class="nav-link">Our Services</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section 100vh -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>MINIMAL TEES</h1>
+      <p>Customizable T‑Shirts For Everyone</p>
+      <a href="#about" class="btn" id="exploreBtn">Explore Us</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about reveal">
+    <div class="container about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?q=80&w=1887&auto=format&fit=crop" alt="group wearing custom tees">
+      </div>
+      <div class="about-text reveal">
+        <h2>About Our Brand</h2>
+        <p><strong>Custom T‑shirt printing</strong> – your style, your way.</p>
+        <p>Personalized fashion for individuals, teams, and businesses. We use high‑quality fabric with premium printing that lasts.</p>
+        <p>Whether it's a single piece or bulk corporate order, we bring your ideas to life.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Men Collection -->
+  <section id="men">
+    <div class="container">
+      <h2 class="section-title">Men Collection</h2>
+      <div class="card-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=1887&auto=format&fit=crop" alt="men tee">
+          <div class="card-content"><h3>Oversized Crew</h3><div class="price">$34</div><button class="card-btn">Customize Now</button></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=1915&auto=format&fit=crop" alt="men tee 2">
+          <div class="card-content"><h3>Graphic Print</h3><div class="price">$39</div><button class="card-btn">Customize Now</button></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?q=80&w=1887&auto=format&fit=crop" alt="men tee 3">
+          <div class="card-content"><h3>Pocket Tee</h3><div class="price">$29</div><button class="card-btn">Customize Now</button></div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1780&auto=format&fit=crop" alt="men tee 4">
+          <div class="card-content"><h3>Raglan Sleeve</h3><div class="price">$44</div><button class="card-btn">Customize Now</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Women Collection -->
+  <section id="women">
+    <div class="container">
+      <h2 class="section-title">Women Collection</h2>
+      <div class="card-grid">
+        <div class="product-card"><img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?q=80&w=1974&auto=format&fit=crop" alt="women tee"><div class="card-content"><h3>Cropped Fit</h3><div class="price">$32</div><button class="card-btn">Customize Now</button></div></div>
+        <div class="product-card"><img src="https://images.unsplash.com/photo-1583744946564-b52dac1f3b1b?q=80&w=1887&auto=format&fit=crop" alt="women tee"><div class="card-content"><h3>Relaxed V‑neck</h3><div class="price">$36</div><button class="card-btn">Customize Now</button></div></div>
+        <div class="product-card"><img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=1887&auto=format&fit=crop" alt="women tee"><div class="card-content"><h3>Retro Logo</h3><div class="price">$38</div><button class="card-btn">Customize Now</button></div></div>
+        <div class="product-card"><img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?q=80&w=1887&auto=format&fit=crop" alt="women tee"><div class="card-content"><h3>Slouchy Pocket</h3><div class="price">$41</div><button class="card-btn">Customize Now</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kids Collection -->
+  <section id="kids">
+    <div class="container">
+      <h2 class="section-title">Kids Collection</h2>
+      <div class="card-grid">
+        <div class="product-card"><span class="tag new">New</span><img src="https://images.unsplash.com/photo-1623091411395-09e79fdbfcf4?q=80&w=1887&auto=format&fit=crop" alt="kids tee"><div class="card-content"><h3>Dino Roar</h3><div class="price">$22</div><button class="card-btn">Customize Now</button></div></div>
+        <div class="product-card"><span class="tag popular">Popular</span><img src="https://images.unsplash.com/photo-1623091410901-2fd7fb0c5d38?q=80&w=1887&auto=format&fit=crop" alt="kids tee"><div class="card-content"><h3>Space Rocket</h3><div class="price">$24</div><button class="card-btn">Customize Now</button></div></div>
+        <div class="product-card"><img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?q=80&w=1887&auto=format&fit=crop" alt="kids tee"><div class="card-content"><h3>Animal Friends</h3><div class="price">$20</div><button class="card-btn">Customize Now</button></div></div>
+        <div class="product-card"><img src="https://images.unsplash.com/photo-1623091411395-09e79fdbfcf4?q=80&w=1887&auto=format&fit=crop" alt="kids tee"><div class="card-content"><h3>Color Blocks</h3><div class="price">$23</div><button class="card-btn">Customize Now</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-print"></i><h3>Custom Printing</h3><p>Screen, DTG, or embroidery</p></div>
+        <div class="service-card"><i class="fas fa-boxes"></i><h3>Bulk Orders</h3><p>Team & event discounts</p></div>
+        <div class="service-card"><i class="fas fa-briefcase"></i><h3>Corporate Branding</h3><p>Uniforms & merch</p></div>
+        <div class="service-card"><i class="fas fa-rocket"></i><h3>Fast Delivery</h3><p>3‑5 business days</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section + Form -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-form">
+        <h2 class="section-title" style="text-align: left;">Let's talk</h2>
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Your Name">
+          <div class="error-msg" id="nameError"></div>
+          <input type="email" id="email" placeholder="Email Address">
+          <div class="error-msg" id="emailError"></div>
+          <input type="tel" id="phone" placeholder="Phone (optional)">
+          <textarea id="message" placeholder="Your message..." rows="4"></textarea>
+          <div class="error-msg" id="msgError"></div>
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i> @minimaltees</a>
+        <a href="#"><i class="fab fa-whatsapp"></i> +1 (800) 234-5678</a>
+        <a href="#"><i class="far fa-envelope"></i> hello@minimaltees.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="brand-name" style="color:white; font-weight: 600; font-size:1.5rem;">MINIMAL TEES</div>
+        <div class="footer-links">
+          <a href="#hero">Home</a><a href="#about">About</a><a href="#men">Men</a><a href="#women">Women</a><a href="#kids">Kids</a><a href="#services">Services</a>
+        </div>
+        <div class="social-icons">
+          <i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-x-twitter"></i>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 MINIMAL TEES. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript (script.js) -->
+  <script>
+    (function() {
+      // ---------- mobile hamburger ----------
+      const hamburger = document.querySelector('.hamburger');
+      const navLinks = document.querySelector('.nav-links');
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+
+      // close mobile menu after clicking a link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+        });
+      });
+
+      // ---------- smooth scroll + active nav highlight ----------
+      const sections = document.querySelectorAll('section');
+      const navItems = document.querySelectorAll('.nav-link');
+
+      function setActiveLink() {
+        let current = '';
+        const scrollPos = window.scrollY + 120; // offset
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navItems.forEach(link => {
+          link.classList.remove('active');
+          const href = link.getAttribute('href').substring(1); // remove #
+          if (href === current) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', setActiveLink);
+      window.addEventListener('load', setActiveLink);
+
+      // ---------- scroll reveal (add class active when element enters view) ----------
+      const revealElements = document.querySelectorAll('.reveal');
+      function checkReveal() {
+        revealElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          const windowHeight = window.innerHeight;
+          if (rect.top < windowHeight - 100) {
+            el.classList.add('active');
+          }
+        });
+      }
+      window.addEventListener('scroll', checkReveal);
+      window.addEventListener('load', checkReveal);
+
+      // ---------- contact form validation ----------
+      const form = document.getElementById('contactForm');
+      const nameInp = document.getElementById('name');
+      const emailInp = document.getElementById('email');
+      const msgInp = document.getElementById('message');
+      const nameErr = document.getElementById('nameError');
+      const emailErr = document.getElementById('emailError');
+      const msgErr = document.getElementById('msgError');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        // reset errors
+        nameErr.innerText = '';
+        emailErr.innerText = '';
+        msgErr.innerText = '';
+
+        // name validation
+        if (nameInp.value.trim() === '') {
+          nameErr.innerText = 'Name is required';
+          valid = false;
+        }
+
+        // email validation
+        const email = emailInp.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === '') {
+          emailErr.innerText = 'Email is required';
+          valid = false;
+        } else if (!emailPattern.test(email)) {
+          emailErr.innerText = 'Enter a valid email';
+          valid = false;
+        }
+
+        // message
+        if (msgInp.value.trim() === '') {
+          msgErr.innerText = 'Message cannot be empty';
+          valid = false;
+        }
+
+        if (valid) {
+          alert('Form sent (demo) ✓');
+          form.reset();
+        }
+      });
+
+      // ---------- manual smooth for explore button (fallback) ----------
+      document.getElementById('exploreBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+      });
+
+    })();
+  </script>
+</body>
+</html>
